@@ -7,8 +7,37 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;600&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body data-page="request">
-<div id="app"></div>
+<body>
+<div class="wrap">
+<header>
+  <div class="top">
+    <a class="logo" href="index.html">Helping Hands</a>
+    <div class="me">
+      <span data-show="user" hidden>Hi, <span data-user-name></span></span>
+      <span class="stars" data-show="user" hidden title="Stars you earn for giving">★ <span data-stars>0</span> · <span data-level>New giver</span></span>
+      <button type="button" id="logout" data-show="user" hidden>Log out</button>
+      <a class="btn primary" href="login.html" data-show="guest">Log in</a>
+    </div>
+  </div>
+  <nav aria-label="Pages">
+    <a class="btn" href="index.html">Home</a>
+    <a class="btn" href="request.html" data-show="user" hidden aria-current="true">Request help</a>
+    <a class="btn" href="crowdfund.html" data-show="user" hidden>Crowdfunding</a>
+  </nav>
+</header>
+<main>
+<div class="hero"><h1>Request help</h1><p>Tell people what you need. Your exact address stays private until you accept a pledge.</p></div>
+<form class="panel" id="req-form">
+  <label>What do you need?<input name="title" required></label>
+  <label>Category<select name="cat"><option>Food</option><option>Clothes</option><option>Household</option><option>School</option><option>Other</option></select></label>
+  <label>Details<textarea name="desc" rows="3"></textarea></label>
+  <label>Your area<input name="area"></label>
+  <button class="primary" type="submit">Post request</button>
+</form>
+</main>
+<footer>Prototype with sample data. Items are handed over in person, and exact addresses are shared only after a pledge is accepted.</footer>
+</div>
+<div id="toast" class="toast" hidden></div>
 <script src="app.js"></script>
 </body>
 </html>
