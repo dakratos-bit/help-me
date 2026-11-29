@@ -7,8 +7,44 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;600&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body data-page="kyc">
-<div id="app"></div>
+<body>
+<div class="wrap">
+<header>
+  <div class="top">
+    <a class="logo" href="index.html">Helping Hands</a>
+    <div class="me">
+      <span data-show="user" hidden>Hi, <span data-user-name></span></span>
+      <span class="stars" data-show="user" hidden title="Stars you earn for giving">★ <span data-stars>0</span> · <span data-level>New giver</span></span>
+      <button type="button" id="logout" data-show="user" hidden>Log out</button>
+      <a class="btn primary" href="login.html" data-show="guest">Log in</a>
+    </div>
+  </div>
+  <nav aria-label="Pages">
+    <a class="btn" href="index.html">Home</a>
+    <a class="btn" href="request.html" data-show="user" hidden>Request help</a>
+    <a class="btn" href="crowdfund.html" data-show="user" hidden>Crowdfunding</a>
+  </nav>
+</header>
+<main>
+<div class="hero"><h1>Verify your ID</h1><p>Required to start a crowdfunding campaign. It protects donors from fraud.</p></div>
+<div class="panel" data-kyc="pending" hidden><p class="note">Your ID is under review.</p><a class="btn primary" href="crowdfund.html">Go to crowdfunding</a></div>
+<div class="panel" data-kyc="verified" hidden><p class="note">Your ID is verified.</p><a class="btn primary" href="crowdfund.html">Go to crowdfunding</a></div>
+<form class="panel" id="kyc-form" data-kyc="none">
+  <label>ID type<select name="type" id="id-type"><option value="bvn">BVN</option><option value="nin">NIN</option><option value="passport">International passport</option><option value="dl">Driver’s licence</option><option value="pvc">Voter’s card</option></select></label>
+  <label><span id="id-label">BVN</span><input name="num" autocomplete="off" required><small id="id-hint" class="meta">11 digits</small></label>
+  <label>Full name as on the ID<input name="fullname" required></label>
+  <label>Date of birth<input name="dob" type="date" required></label>
+  <label>Photo of your ID<input name="idfile" type="file" accept="image/*,application/pdf" required></label>
+  <label>Selfie<input name="selfie" type="file" accept="image/*" capture="user" required></label>
+  <label class="check"><input type="checkbox" name="consent" required><span>I agree to my ID being checked by a verification provider.</span></label>
+  <div class="err" role="alert"></div>
+  <button class="primary" type="submit">Submit for verification</button>
+  <p class="meta" style="margin-top:14px">Prototype: nothing is sent or saved. On a real site, ID details go straight to a secure server and a licensed verification provider, never into browser storage.</p>
+</form>
+</main>
+<footer>Prototype with sample data. Items are handed over in person, and exact addresses are shared only after a pledge is accepted.</footer>
+</div>
+<div id="toast" class="toast" hidden></div>
 <script src="app.js"></script>
 </body>
 </html>
