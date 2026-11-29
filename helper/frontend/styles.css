@@ -53,3 +53,7 @@ h2.sec{font-size:1.4rem;margin:28px 0 12px}
 @media(prefers-color-scheme:dark){.err{color:#ff8a80}}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
 .check input{width:auto;margin-top:5px}
+[hidden]{display:none!important}
+.dist{display:none}
+body.located .dist{display:inline}
+.two{display:grid;gap:0 12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
