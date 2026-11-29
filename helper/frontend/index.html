@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Home · Helping Hands</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="top">
+    <a class="logo" href="index.html">Helping Hands</a>
+    <div class="me">
+      <span data-show="user" hidden>Hi, <span data-user-name></span></span>
+      <span class="stars" data-show="user" hidden title="Stars you earn for giving">★ <span data-stars>0</span> · <span data-level>New giver</span></span>
+      <button type="button" id="logout" data-show="user" hidden>Log out</button>
+      <a class="btn primary" href="login.html" data-show="guest">Log in</a>
+    </div>
+  </div>
+  <nav aria-label="Pages">
+    <a class="btn" href="index.html" aria-current="true">Home</a>
+    <a class="btn" href="request.html" data-show="user" hidden>Request help</a>
+    <a class="btn" href="crowdfund.html" data-show="user" hidden>Crowdfunding</a>
+  </nav>
+</header>
+<main>
+<div class="hero">
+  <h1>Someone near you needs what you can spare.</h1>
+  <p>Give food, clothes and more, swap things you have for things you need, and say thank you. Giving doesn’t need an account. Asking for help does.</p>
+</div>
+<div class="cards">
+  <a class="card-a" href="#give"><h3>Give something</h3><p>Post what you feel like giving away. No account needed.</p></a>
+  <a class="card-a" href="request.html" data-show="user" hidden><h3>Request help</h3><p>Ask for food, clothes or other things you need.</p></a>
+  <a class="card-a" href="crowdfund.html" data-show="user" hidden><h3>Crowdfunding</h3><p>Back a campaign or start one. Starting needs ID verification.</p></a>
+  <a class="card-a" href="login.html" data-show="guest"><h3>Need help?</h3><p>Log in to request things or use crowdfunding.</p></a>
+</div>
+<h2 class="sec">Near you</h2>
+<div class="row">
+  <button type="button" id="loc">Use my location</button>
+  <button type="button" class="primary" data-f="all">All</button>
+  <button type="button" data-f="request">Needs help</button>
+  <button type="button" data-f="offer">Free to give</button>
+</div>
+<p class="note" id="loc-note">Turn on location to see who is close to you. We only show approximate distance, never an exact address.</p>
+<div id="feed">
+<article class="item" data-id="1" data-kind="request" data-km="0.8">
+  <div class="meta"><span class="tag request">Needs help</span><span>Clothes</span><span class="dist">0.8 km away</span><span>Amaka O.</span></div>
+  <h3>Warm clothes for two school-age kids</h3><div>Sizes 8 to 10, any warm jackets or sweaters.</div>
+  <div class="act"><button class="primary" type="button" data-act="pledge">I can help</button><span class="tag status" hidden></span></div>
+</article>
+<article class="item" data-id="2" data-kind="offer" data-km="1.4">
+  <div class="meta"><span class="tag offer">Free to give</span><span>Food</span><span class="dist">1.4 km away</span><span>Guest donor</span></div>
+  <h3>Bag of rice (10 kg), unopened</h3><div>Moving out and can’t take it. Pick-up this weekend.</div>
+  <div class="act"><button class="primary" type="button" data-act="claim">Claim this</button><span class="tag status" hidden></span></div>
+</article>
+<article class="item" data-id="3" data-kind="request" data-km="2.3">
+  <div class="meta"><span class="tag request">Needs help</span><span>Clothes</span><span class="dist">2.3 km away</span><span>Tunde A.</span></div>
+  <h3>School shoes, size 38</h3><div>For a secondary school student.</div>
+  <div class="act"><button class="primary" type="button" data-act="pledge">I can help</button><span class="tag status" hidden></span></div>
+</article>
+<article class="item" data-id="4" data-kind="offer" data-km="3.1">
+  <div class="meta"><span class="tag offer">Free to give</span><span>Household</span><span class="dist">3.1 km away</span><span>Ngozi E.</span></div>
+  <h3>Baby cot and a box of baby clothes</h3><div>Clean and in good shape.</div>
+  <div class="act"><button class="primary" type="button" data-act="claim">Claim this</button><span class="tag status" hidden></span></div>
+</article>
+<article class="item" data-id="5" data-kind="request" data-km="4.6">
+  <div class="meta"><span class="tag request">Needs help</span><span>Food</span><span class="dist">4.6 km away</span><span>Blessing I.</span></div>
+  <h3>Groceries for a family of five</h3><div>Staples such as beans, oil or garri would help.</div>
+  <div class="act"><button class="primary" type="button" data-act="pledge">I can help</button><span class="tag status" hidden></span></div>
+</article>
+</div>
+<h2 class="sec">Give something</h2>
+<form class="panel" id="give">
+  <p class="note">No account needed to give. Post anything you feel like giving away.</p>
+  <label>What is it?<input name="title" placeholder="e.g. Two bags of rice" required></label>
+  <label>Category<select name="cat"><option>Food</option><option>Clothes</option><option>Household</option><option>School</option><option>Other</option></select></label>
+  <label>Details<textarea name="desc" rows="3"></textarea></label>
+  <label>Your area (shown instead of your address)<input name="area" placeholder="Neighbourhood or town"></label>
+  <button class="primary" type="submit">Post what I’m giving</button>
+</form>
+<h2 class="sec">Barter</h2>
+<article class="item"><div class="meta"><span class="dist">1.9 km away</span><span>Ifeoma</span></div><h3>Has: Sewing machine (works well)</h3><div>Wants: A good second-hand bicycle</div><div class="act"><button class="primary" type="button" data-act="offer">Make an offer</button></div></article>
+<article class="item"><div class="meta"><span class="dist">3.4 km away</span><span>Samuel</span></div><h3>Has: Two dozen eggs weekly</h3><div>Wants: Help fixing my roof</div><div class="act"><button class="primary" type="button" data-act="offer">Make an offer</button></div></article>
+<section id="gifts-section" hidden><h2 class="sec">My gifts</h2><div id="gifts-list"></div></section>
+<h2 class="sec">Thank-you wall</h2>
+<div id="notes-new"></div>
+<div class="item"><div class="quote">The jacket fit my son perfectly and he wore it to school the next morning. Thank you so much.</div><div class="meta">Amaka O. thanked Dami</div></div>
+</main>
+<footer>Prototype with sample data. Items are handed over in person, and exact addresses are shared only after a pledge is accepted.</footer>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
