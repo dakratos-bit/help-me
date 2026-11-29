@@ -7,8 +7,48 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;600&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body data-page="login">
-<div id="app"></div>
+<body>
+<div class="wrap">
+<header>
+  <div class="top">
+    <a class="logo" href="index.html">Helping Hands</a>
+    <div class="me">
+      <span data-show="user" hidden>Hi, <span data-user-name></span></span>
+      <span class="stars" data-show="user" hidden title="Stars you earn for giving">★ <span data-stars>0</span> · <span data-level>New giver</span></span>
+      <button type="button" id="logout" data-show="user" hidden>Log out</button>
+      <a class="btn primary" href="login.html" data-show="guest">Log in</a>
+    </div>
+  </div>
+  <nav aria-label="Pages">
+    <a class="btn" href="index.html">Home</a>
+    <a class="btn" href="request.html" data-show="user" hidden>Request help</a>
+    <a class="btn" href="crowdfund.html" data-show="user" hidden>Crowdfunding</a>
+  </nav>
+</header>
+<main>
+<div class="hero"><h1>Log in or sign up</h1><p>Only people asking for help need an account. You can also give as a guest from the home page.</p></div>
+<div class="panel">
+  <div class="seg"><button type="button" class="primary" data-tab="in">Log in</button><button type="button" data-tab="up">Sign up</button></div>
+  <form id="form-in">
+    <label>Phone number<input name="phone" inputmode="tel" autocomplete="tel" required></label>
+    <label>Password<input name="pw" type="password" autocomplete="current-password" required></label>
+    <div class="err" role="alert"></div>
+    <button class="primary" type="submit">Log in</button>
+  </form>
+  <form id="form-up" hidden>
+    <label>Full name<input name="name" autocomplete="name" required></label>
+    <label>Your area<input name="area" placeholder="Neighbourhood or town"></label>
+    <label>Phone number<input name="phone" inputmode="tel" autocomplete="tel" required></label>
+    <label>Password (at least 6 characters)<input name="pw" type="password" autocomplete="new-password" required></label>
+    <div class="err" role="alert"></div>
+    <button class="primary" type="submit">Create account</button>
+  </form>
+  <p class="meta" style="margin-top:14px">Prototype: passwords aren’t stored or checked. A real site needs a secure backend for login.</p>
+</div>
+</main>
+<footer>Prototype with sample data. Items are handed over in person, and exact addresses are shared only after a pledge is accepted.</footer>
+</div>
+<div id="toast" class="toast" hidden></div>
 <script src="app.js"></script>
 </body>
 </html>
